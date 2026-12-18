@@ -1,88 +1,67 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/header.svg" width="100%" alt="Mithun Veluru. Backend, distributed systems and AI systems. Animated banner: packets travel from traffic through a rate-limit gate that rejects some with a 429, then a replayable log, services and a store." />
+</p>
 
-# Mithun Raghu Veluru
-
-Backend engineer, into distributed systems and full stack products.
-
-[Portfolio](https://mithunveluru.is-a.dev) · [GitHub](https://github.com/mithunveluru) · [LinkedIn](https://linkedin.com/in/mithunveluru) · [Email](mailto:mithunveluru7@gmail.com)
-
-</div>
+<p align="center">
+  <a href="https://mithunveluru.is-a.dev"><img src="./assets/nav-portfolio.svg" width="24%" alt="PORTFOLIO" /></a>
+  <a href="https://linkedin.com/in/mithunveluru"><img src="./assets/nav-linkedin.svg" width="24%" alt="LINKEDIN" /></a>
+  <a href="https://github.com/mithunveluru?tab=repositories"><img src="./assets/nav-github.svg" width="24%" alt="GITHUB REPOSITORIES" /></a>
+  <a href="mailto:mithunveluru7@gmail.com"><img src="./assets/nav-email.svg" width="24%" alt="EMAIL" /></a>
+</p>
 
 <br>
 
-I like building things that still hold up once real traffic and messy data show up, not just things that work fine with clean seed data. Most of my projects start with one specific problem I want to fix, a slow request path, a store that can double count, a fleet of services that can't agree on state, and then I build the smallest thing that actually closes it.
+I'm a final-year CS undergrad at VIT Vellore, and I like the part of software that starts after the demo works: what happens when a consumer dies mid-ingest, when two requests race for the same counter, when a model returns something confident and wrong. Most of what I build starts from one of those questions.
 
-**Right now:** I'm interning as a Software Engineer at Hanco Automotive in Jeddah, working on a luxury car rental platform end to end. That's the customer site, the booking engine, and the admin tools, built on Next.js, TypeScript, and Supabase, deployed on Vercel behind Cloudflare.
+AI is a growing part of that. I treat LLMs as components inside systems that also have deterministic rules, retrieval, validation, and human review around them, and I'm exploring agents, MCP, and tool calling with the same question: how does this fail, and how would I know?
 
-More about me and my work is on my site: [mithundev.is-a.dev](https://mithunveluru.is-a.dev/)
+In 2026 I worked as a Software Engineer Intern at Hanco Automotive in Jeddah, on a luxury car rental platform (customer site, booking engine, admin tooling on Next.js, TypeScript, and Supabase). Before that, I interned at Techvaria in Bangalore.
 
----
+<br>
 
-## Stack
+<p align="center">
+  <img src="./assets/h-builds.svg" width="100%" alt="Selected builds" />
+</p>
 
-**Languages:** Java, Python, TypeScript, Rust, C++, SQL
+<p align="center">
+  <a href="https://github.com/mithunveluru/traya"><img src="./assets/build-traya.svg" width="100%" alt="Traya: observability and incident intelligence. Turns OpenTelemetry signals into ranked, evidence-backed root causes. 115,482 requests in a 50 second k6 run with 0.00% failures. Java 21, Kafka, ClickHouse, PostgreSQL, Redis." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/fluxlimit"><img src="./assets/build-fluxlimit.svg" width="100%" alt="FluxLimit: distributed rate limiting for Java. One atomic Lua script per check, published on Maven Central as 0.1.0. About 4.9 million checks per second in memory. Java 21, Redis, Lua, Spring Boot." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/clearclause"><img src="./assets/build-clearclause.svg" width="100%" alt="ClearClause: finds the risky clause in a loan or rental agreement and points to it. 26 document types, 130 backend tests. Python, FastAPI, Celery, Qdrant, Next.js." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/flowsight"><img src="./assets/build-flowsight.svg" width="100%" alt="FlowSight: personal finance analysis that never connects to a bank. Fifteen minute JWTs and rotating refresh tokens; reuse revokes all sessions. Java, Spring Boot, PostgreSQL, Next.js, Tauri." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/schedora"><img src="./assets/build-schedora.svg" width="100%" alt="Schedora: natural language scheduling that becomes a conflict-checked event. 152 engine tests, RFC 5545 recurrence. Next.js, TypeScript, Turborepo, Supabase, Tauri." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/FileLens"><img src="./assets/build-filelens.svg" width="100%" alt="FileLens: a desktop file cleaner that changes nothing until you approve it. Three-tier duplicate detection with BLAKE3. Rust, Tauri 2, React, SQLite." /></a>
+</p>
 
-**Backend:** Spring Boot, FastAPI, Kafka, Celery, Tauri
+<p align="center">
+  <img src="./assets/h-stack.svg" width="100%" alt="Stack" />
+</p>
 
-**Data:** PostgreSQL, ClickHouse, Redis, Qdrant, SQLite
+<p align="center">
+  <img src="./assets/stack.svg" width="100%" alt="Tech stack as layers. Interface: Next.js, React, Tailwind CSS, Tauri. Services: Spring Boot, FastAPI, Celery, REST, WebSockets. Data: Kafka, PostgreSQL, Redis, ClickHouse, Qdrant, SQLite. Intelligence: RAG, hybrid retrieval, LLM integration, vision OCR. Platform: Docker, GitHub Actions, AWS, Vercel, Supabase, OpenTelemetry. Languages: Java, Python, TypeScript, Rust, C++, SQL." />
+</p>
 
-**Frontend:** Next.js, React, Tailwind CSS
+<p align="center">
+  <img src="./assets/h-exploring.svg" width="100%" alt="Currently exploring" />
+</p>
 
-**Infra:** Docker, GitHub Actions, AWS, Vercel, Supabase
+<p align="center">
+  <img src="./assets/exploring.svg" width="100%" alt="Currently exploring: AI agents and MCP; production-oriented LLM applications; distributed systems and backend architecture; cloud infrastructure and developer tooling." />
+</p>
 
-**Foundations:** distributed systems, concurrency, system design, data structures and algorithms
+<p align="center">
+  <img src="./assets/h-activity.svg" width="100%" alt="Activity" />
+</p>
 
----
-
-## Some things I've built
-
-### [Traya](https://github.com/mithunveluru/traya) — observability and incident intelligence
-`Java 21` `Kafka` `ClickHouse` `PostgreSQL` `Redis` `OpenTelemetry` `Docker`
-
-Takes in OpenTelemetry signals and turns "checkout latency is high" into a scored, evidence backed root cause guess instead of just another dashboard. Kafka sits in front of ClickHouse as a replayable event backbone, so if something dies mid ingest the consumers just pause and pick back up, and I've got a chaos testing workflow that checks this instead of just claiming it. Under a k6 load test pushing 115K requests in 50 seconds, the gateway shed the 62K over its capacity and processed the remaining 53K with zero failures. Detection runs on ordered rules over robust statistics, no ML in the critical path on purpose.
-
-### [FluxLimit](https://github.com/mithunveluru/fluxlimit) — distributed rate limiting for Java
-`Java 21` `Redis` `Spring Boot` `Gradle`
-
-One rate limiting API that works the same whether it's a single JVM or a fleet backed by Redis, published as a real artifact on Maven Central rather than sitting as just another repo. Distributed checks happen as one atomic Lua script timestamped by Redis's own clock, so there's no read modify write race and no manual clock skew handling to worry about. The in-memory store benchmarks at around 4.9M checks per second on a self-cleaning ConcurrentHashMap. It also ships a Spring Boot starter with an `@RateLimit` annotation and an explicit fail open or fail closed policy for when the store goes down.
-
-### [ClearClause](https://github.com/mithunveluru/clearclause) — document risk intelligence
-`Python` `FastAPI` `Celery` `Qdrant` `PostgreSQL` `Next.js`
-
-Reads loan, rental, and credit card agreements and traces every risk it flags back to the exact clause behind it. It's deterministic first, a rule engine classifies across 26 document types and drives every finding, and the LLM layer sits strictly downstream so it can't invent a finding on its own. Hybrid retrieval fuses BM25 and vector search with reciprocal rank fusion for the grounded Q&A part. It's backed by 130 backend tests, with ingestion, classification, and retrieval each running as their own separable stage.
-
-### [FlowSight](https://github.com/mithunveluru/flowsight) — behavioral finance platform
-`Java 17` `Spring Boot` `PostgreSQL` `Next.js` `React` `Docker` `Tauri`
-
-Turns bank exports and photos of receipts into categorized, forecastable spending, without ever connecting to an actual bank account. Access tokens are short lived (15 minutes) with rotating refresh tokens, and reusing a spent token revokes every live session for that user. Receipt OCR calls a vision LLM for structured extraction with an on device Tesseract fallback, and nothing saves without the user confirming it first. Rate limiting and refresh token state both live in Postgres, so the limits hold across restarts and across instances, not just in memory.
-
-### [Schedora](https://github.com/mithunveluru/schedora) — natural language scheduling
-`Next.js` `TypeScript` `Turborepo` `Supabase` `Tauri`
-
-Turns something like "move the standup to after lunch" into a scheduled, conflict checked calendar event. The scheduling engine itself, fuzzy event matching, RFC 5545 recurrence, timezone safe date math, is a standalone package with no database or API dependency, and it's covered by 152 tests across 5 files. It syncs both ways with Google Calendar through push webhooks, and checks for conflicts before writing anything. There's also a Tauri desktop widget alongside the web app.
-
-### [FileLens](https://github.com/mithunveluru/FileLens) — cross platform file manager
-`Rust` `Tauri 2` `React` `TypeScript` `SQLite`
-
-A desktop app that shows you what's actually filling up your Downloads folder and lets you clean it up without worrying you'll lose something. Duplicate detection happens in three tiers, size grouping first, then a sampled BLAKE3 fingerprint over three 64KB windows, then a full hash, so most files that aren't actually duplicates never get fully hashed. Hashing runs on a bounded worker pool capped deliberately, since both stages are I/O bound past a certain point. Every destructive action gets previewed and needs explicit confirmation, nothing on disk changes without you saying so.
-
-More projects are up on my [portfolio](https://mithunveluru.is-a.dev/).
-
----
-
-## Experience
-
-**Software Engineer Intern, Hanco Automotive** — Jeddah, KSA (2026 to present)
-Building a luxury car rental platform end to end, customer site, booking engine, and admin tooling, on Next.js, TypeScript, and Supabase.
-
-**Software Engineer Intern, Techvaria** — Bangalore, India (Jun to Jul 2025)
-
-**Certifications:** Oracle Agentic AI Foundations, Oracle AI Database Foundations, OCI AI Foundations, AWS Serverless (Demonstrated)
-
----
-
-<div align="center">
-
-[Portfolio](https://mithundev.vercel.app) · [GitHub](https://github.com/mithunveluru) · [LinkedIn](https://linkedin.com/in/mithunveluru) · [Email](mailto:mithunveluru7@gmail.com)
-
-</div>
+<p align="center">
+  <a href="https://github.com/mithunveluru?tab=overview"><img src="./assets/activity.svg" width="100%" alt="Contribution log: public contribution heatmap, last 12 months total, current and longest streak. Refreshed daily from GitHub." /></a>
+</p>
