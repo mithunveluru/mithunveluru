@@ -116,14 +116,14 @@ def header():
 """
     b = ""
     # top rail
-    b += T("SOFTWARE ENGINEER", 64, 52, "mono_m", 13, EMBER, tracking=0.22)
+    b += T("AI ENGINEER  /  PRODUCT ENGINEER", 64, 52, "mono_m", 13, EMBER, tracking=0.22)
     b += T("VIT VELLORE  /  CLASS OF 2027", x1, 52, "mono", 13, DIM, anchor="end", tracking=0.18)
     b += f'<line x1="{x0}" y1="72" x2="{x1}" y2="72" stroke="{HAIR}"/>'
     # name
     b += T("Mithun", 58, 188, "serif", 140, TEXT, tracking=-0.015)
     b += T("Veluru", 58, 312, "serif_i", 140, EMBER, tracking=-0.015)
     # statement
-    stmt = "Backend systems, distributed systems and AI-native software, built to keep working when traffic gets real."
+    stmt = "I build AI-powered products end to end: grounded retrieval, LLM pipelines with guardrails, and the product around them."
     for i, ln in enumerate(wrap(stmt, "sans", 21, 372)):
         b += T(ln, 764, 150 + i * 32, "sans", 21, MUTED)
     b += f'<rect x="764" y="106" width="36" height="2" fill="{EMBER}"/>'
@@ -157,10 +157,10 @@ def header():
     b += f'<rect x="{x1-96}" y="507" width="9" height="9" rx="2" fill="url(#hatch)" stroke="{ROSE}" stroke-opacity=".6"/>'
     b += T("SHED  429", x1 - 81, 516, "mono", 11, MUTED, tracking=0.18)
 
-    desc = ("Banner. Mithun Veluru, software engineer: backend systems, distributed systems and AI-native software. "
+    desc = ("Banner. Mithun Veluru, AI engineer and product engineer: AI-powered products built end to end, with grounded retrieval, LLM pipelines with guardrails, and the product around them. "
             "An illustrative chart of request traffic over time: a rate limit clips three bursts, the clipped part is shed with a 429, "
             "and a scan line sweeps across the chart.")
-    write("header.svg", doc(W, H, b, "Mithun Veluru, software engineer", desc, defs, style, r=24))
+    write("header.svg", doc(W, H, b, "Mithun Veluru, AI engineer and product engineer", desc, defs, style, r=24))
 
 
 # --------------------------------------------------------------------------- nav
@@ -185,8 +185,8 @@ def nav():
 FACTS = [
     ("EDUCATION", ["B.Tech CSE, VIT Vellore", "Class of 2027"]),
     ("EXPERIENCE", ["Hanco Automotive, Jeddah, 2026", "Techvaria, Bangalore, 2025"]),
-    ("FOCUS", ["Backend and distributed systems", "AI as a component, not a crutch"]),
-    ("WORKS IN", ["Java, Python, TypeScript,", "Rust and SQL"]),
+    ("FOCUS", ["AI products and agentic workflows", "Engineered like production software"]),
+    ("WORKS IN", ["Python, TypeScript, Java,", "Rust and SQL"]),
 ]
 
 
@@ -275,17 +275,20 @@ def g_clause():
 
 
 def g_flow():
-    def chip(y, label, stroke, fg, dash="", strike=False):
-        s = f'<rect x="20" y="{y}" width="190" height="44" rx="12" fill="{SURF2}" stroke="{stroke}" stroke-width="1.6" {dash}/>'
-        s += T(label, 40, y + 28, "mono", 14, fg, tracking=0.04)
-        if strike:
-            s += f'<line x1="34" y1="{y+22}" x2="196" y2="{y+22}" stroke="{ROSE}" stroke-width="1.6"/>'
-        return s
-    o = chip(14, "refresh_token #1", ROSE, DIM, strike=True)
-    o += chip(74, "refresh_token #2", EMBER, TEXT)
-    o += chip(134, "refresh_token #3", HAIR2, DIM, dash='stroke-dasharray="4 5"')
-    o += f'<path d="M222 36 C256 36 256 96 226 96" fill="none" stroke="{DIM}" stroke-width="1.5"/><path d="M226 96 l8 -5 v10 z" fill="{DIM}"/>'
-    o += lbl(20, 214, "REUSE = REVOKE ALL")
+    # receipt -> vision LLM draft -> explicit confirm
+    zig = "M12 10 H92 V150 " + " ".join(f"l-8 8 l-8 -8" for _ in range(5)) + " V10 Z"
+    o = f'<path d="M12 10 H92 V142 l-8 8 l-8 -8 l-8 8 l-8 -8 l-8 8 l-8 -8 l-8 8 l-8 -8 Z" fill="{SURF2}" stroke="{HAIR2}" stroke-width="1.5" stroke-linejoin="round"/>'
+    for i, w in enumerate((56, 44, 60, 36, 50)):
+        o += f'<rect x="24" y="{30+i*20}" width="{w}" height="6" rx="3" fill="{HAIR2}"/>'
+    o += f'<path d="M102 80 H128" stroke="{DIM}" stroke-width="1.5"/><path d="M128 80 l-7 -5 v10 z" fill="{DIM}"/>'
+    o += lbl(115, 66, "LLM", anchor="middle")
+    o += f'<rect x="138" y="24" width="140" height="104" rx="12" fill="none" stroke="{EMBER}" stroke-width="1.6" stroke-dasharray="4 5"/>'
+    for i, (w1, w2) in enumerate(((34, 62), (28, 48), (40, 56))):
+        y = 44 + i * 28
+        o += f'<rect x="152" y="{y}" width="{w1}" height="5" rx="2.5" fill="{DIM}"/><rect x="152" y="{y+10}" width="{w2}" height="8" rx="4" fill="{EMBER}" opacity=".85"/>'
+    o += f'<rect x="138" y="144" width="140" height="38" rx="19" fill="{EMBER}"/>'
+    o += T("CONFIRM", 208, 168, "sans_sb", 13, BG, anchor="middle", tracking=0.16)
+    o += lbl(12, 214, "NOTHING SAVES UNTIL YOU CONFIRM")
     return o
 
 
@@ -330,31 +333,31 @@ def g_filelens():
 
 
 CARDS = [
-    dict(slug="traya", n="01", cat="OBSERVABILITY", name="Traya", glyph=g_traya, scale=0.78,
+    dict(slug="clearclause", n="01", cat="AI DOCUMENT INTELLIGENCE", name="ClearClause", glyph=g_clause,
+         tag="An AI product that reads loan and rental agreements and cites the clause behind every risk it flags.",
+         specs=[("DOC TYPES", "26"), ("BACKEND TESTS", "130"), ("RETRIEVAL", "BM25 + vector, RRF")],
+         stack="Python  /  FastAPI  /  Celery  /  Qdrant  /  Next.js",
+         alt="ClearClause: an AI product that reads loan, rental and credit card agreements and cites the clause behind every risk it flags. The rule engine produces findings and the LLM sits downstream. 26 document types, 130 backend tests, hybrid retrieval. Python, FastAPI, Celery, Qdrant, Next.js."),
+    dict(slug="flowsight", n="02", cat="AI-ASSISTED FINANCE", name="FlowSight", glyph=g_flow,
+         tag="Turns receipts and bank exports into forecastable spending. A vision LLM reads, you confirm, no bank is linked.",
+         specs=[("RECEIPT OCR", "vision LLM"), ("FALLBACK", "on-device Tesseract"), ("BANK LINK", "none")],
+         stack="Java  /  Spring Boot  /  PostgreSQL  /  Next.js  /  Tauri",
+         alt="FlowSight: personal finance analysis from bank exports and receipt photos. A vision LLM extracts receipts with an on-device Tesseract fallback, nothing is saved until you confirm, and no bank account is ever connected. Java, Spring Boot, PostgreSQL, Next.js, Tauri."),
+    dict(slug="schedora", n="03", cat="NATURAL LANGUAGE SCHEDULING", name="Schedora", glyph=g_sched,
+         tag="Turns \"move the standup to after lunch\" into a conflict-checked event, synced with Google Calendar.",
+         specs=[("ENGINE TESTS", "152"), ("RECURRENCE", "RFC 5545"), ("CALENDAR SYNC", "two-way")],
+         stack="Next.js  /  TypeScript  /  Turborepo  /  Supabase  /  Tauri",
+         alt="Schedora: natural language scheduling that becomes a conflict-checked event, with Google Calendar sync. 152 engine tests, RFC 5545 recurrence. Next.js, TypeScript, Turborepo, Supabase, Tauri."),
+    dict(slug="traya", n="04", cat="OBSERVABILITY AND INCIDENT INTELLIGENCE", name="Traya", glyph=g_traya, scale=0.78,
          tag="Turns OpenTelemetry signals into ranked, evidence-backed root causes, not another dashboard.",
          specs=[("LOAD TEST", "115,482 req / 50 s"), ("SHED WITH 429", "62,029"), ("FAILED", "0.00%")],
          stack="Java 21  /  Kafka  /  ClickHouse  /  PostgreSQL  /  Redis",
          alt="Traya: observability and incident intelligence. Turns OpenTelemetry signals into ranked, evidence-backed root causes. k6 load test: 115,482 requests in 50 seconds, 62,029 shed with 429, 0.00% failures. Java 21, Kafka, ClickHouse, PostgreSQL, Redis."),
-    dict(slug="fluxlimit", n="02", cat="DISTRIBUTED RATE LIMITING", name="FluxLimit", glyph=g_flux,
-         tag="One rate limiting API for a single JVM or a Redis-backed fleet. Each distributed check is one atomic Lua script.",
+    dict(slug="fluxlimit", n="05", cat="DEVELOPER TOOLING", name="FluxLimit", glyph=g_flux,
+         tag="A rate limiting library published on Maven Central. The same API on one JVM or a Redis-backed fleet.",
          specs=[("IN-MEMORY", "~4.9M checks/s"), ("PER CHECK", "1 Lua script"), ("PUBLISHED", "Maven Central")],
          stack="Java 21  /  Redis  /  Lua  /  Spring Boot  /  JMH",
-         alt="FluxLimit: distributed rate limiting for Java. About 4.9 million checks per second in memory, one atomic Lua script per distributed check, published on Maven Central. Java 21, Redis, Lua, Spring Boot."),
-    dict(slug="clearclause", n="03", cat="DOCUMENT RISK INTELLIGENCE", name="ClearClause", glyph=g_clause,
-         tag="Reads loan, rental and credit card agreements and ties every flagged risk back to the clause that caused it.",
-         specs=[("DOC TYPES", "26"), ("BACKEND TESTS", "130"), ("RETRIEVAL", "BM25 + vector, RRF")],
-         stack="Python  /  FastAPI  /  Celery  /  Qdrant  /  Next.js",
-         alt="ClearClause: finds risky clauses in loan, rental and credit card agreements and traces each finding to its clause. 26 document types, 130 backend tests, hybrid retrieval. Python, FastAPI, Celery, Qdrant, Next.js."),
-    dict(slug="flowsight", n="04", cat="PERSONAL FINANCE", name="FlowSight", glyph=g_flow,
-         tag="Spending analysis from CSV imports and receipt photos, without ever connecting to a bank account.",
-         specs=[("ACCESS TOKEN", "15 minutes"), ("REFRESH TOKEN", "rotates on use"), ("BANK LINK", "none")],
-         stack="Java  /  Spring Boot  /  PostgreSQL  /  Next.js  /  Tauri",
-         alt="FlowSight: personal finance analysis that never connects to a bank. Fifteen minute access tokens, rotating refresh tokens, reuse revokes all sessions. Java, Spring Boot, PostgreSQL, Next.js, Tauri."),
-    dict(slug="schedora", n="05", cat="NATURAL LANGUAGE SCHEDULING", name="Schedora", glyph=g_sched,
-         tag="Turns \"move the standup to after lunch\" into a conflict-checked event, synced with Google Calendar.",
-         specs=[("ENGINE TESTS", "152"), ("RECURRENCE", "RFC 5545"), ("CALENDAR SYNC", "two-way")],
-         stack="Next.js  /  TypeScript  /  Turborepo  /  Supabase  /  Tauri",
-         alt="Schedora: natural language scheduling that becomes a conflict-checked event, with two-way Google Calendar sync. 152 engine tests, RFC 5545 recurrence. Next.js, TypeScript, Turborepo, Supabase, Tauri."),
+         alt="FluxLimit: a rate limiting library for Java, published on Maven Central. About 4.9 million checks per second in memory, one atomic Lua script per distributed check. Java 21, Redis, Lua, Spring Boot."),
     dict(slug="filelens", n="06", cat="DESKTOP FILE CLEANER", name="FileLens", glyph=g_filelens,
          tag="Shows what is filling a folder and changes nothing on disk until you have previewed and approved it.",
          specs=[("DUPLICATE TIERS", "3"), ("HASH", "BLAKE3"), ("DELETE", "to trash")],
@@ -403,12 +406,12 @@ def cards():
 
 # --------------------------------------------------------------------------- stack
 STACK = [
+    ("INTELLIGENCE", ["RAG", "Hybrid search", "LLM apps", "Vision OCR", "Agents, MCP"]),
     ("INTERFACE", ["Next.js", "React", "Tailwind CSS", "Tauri"]),
-    ("SERVICES", ["Spring Boot", "FastAPI", "Celery", "REST", "WebSockets"]),
-    ("DATA", ["Kafka", "PostgreSQL", "Redis", "ClickHouse", "Qdrant", "SQLite"]),
-    ("INTELLIGENCE", ["RAG", "Hybrid retrieval", "LLM integration", "Vision OCR"]),
+    ("SERVICES", ["FastAPI", "Spring Boot", "Celery", "REST", "WebSockets"]),
+    ("DATA", ["PostgreSQL", "Qdrant", "Redis", "ClickHouse", "Kafka", "SQLite"]),
     ("PLATFORM", ["Docker", "GitHub Actions", "AWS", "Vercel", "Supabase", "OpenTelemetry"]),
-    ("LANGUAGES", ["Java", "Python", "TypeScript", "Rust", "C++", "SQL"]),
+    ("LANGUAGES", ["Python", "TypeScript", "Java", "Rust", "C++", "SQL"]),
 ]
 
 

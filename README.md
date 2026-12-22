@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Mithun Veluru, software engineer. Backend systems, distributed systems and AI-native software, built to keep working when traffic gets real. An illustrative chart shows a rate limit clipping bursts of traffic, with the excess shed as 429." />
+  <img src="./assets/header.svg" width="100%" alt="Mithun Veluru, AI engineer and product engineer. I build AI-powered products end to end: grounded retrieval, LLM pipelines with guardrails, and the product around them. An illustrative chart shows a rate limit clipping bursts of traffic, with the excess shed as 429." />
 </p>
 
 <p align="center">
@@ -10,29 +10,29 @@
 </p>
 
 <p align="center">
-  <img src="./assets/intro.svg" width="100%" alt="I like the part of software that starts after the demo works. Education: B.Tech CSE at VIT Vellore, class of 2027. Experience: Hanco Automotive in Jeddah (2026) and Techvaria in Bangalore (2025). Focus: backend and distributed systems, AI as a component, not a crutch. Works in Java, Python, TypeScript, Rust and SQL." />
+  <img src="./assets/intro.svg" width="100%" alt="I like the part of software that starts after the demo works. Education: B.Tech CSE at VIT Vellore, class of 2027. Experience: Hanco Automotive in Jeddah (2026) and Techvaria in Bangalore (2025). Focus: AI products and agentic workflows, engineered like production software. Works in Python, TypeScript, Java, Rust and SQL." />
 </p>
 
-Most of what I build starts from a question like this: what happens when a consumer dies mid-ingest, when two requests race for the same counter, when a model returns something confident and wrong? I treat LLMs as components inside systems that also have deterministic rules, retrieval, validation, and human review around them, and I'm exploring agents, MCP, and tool calling with the same question: how does this fail, and how would I know?
+Most of what I build starts from a question like this: what happens when a model returns something confident and wrong, when a user asks something the documents don't answer, when a pipeline fails halfway through? I build AI products as engineered systems, with LLMs inside deterministic rules, retrieval, validation, and human review, and I'm exploring agents, MCP, and tool calling with the same question: how does this fail, and how would I know?
 
 <p align="center">
   <img src="./assets/h-builds.svg" width="100%" alt="01. Selected builds" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/mithunveluru/traya"><img src="./assets/build-traya.svg" width="100%" alt="Traya: observability and incident intelligence. Turns OpenTelemetry signals into ranked, evidence-backed root causes. k6 load test: 115,482 requests in 50 seconds, 62,029 shed with 429, 0.00% failures. Java 21, Kafka, ClickHouse, PostgreSQL, Redis." /></a>
+  <a href="https://github.com/mithunveluru/clearclause"><img src="./assets/build-clearclause.svg" width="100%" alt="ClearClause: an AI product that reads loan, rental and credit card agreements and cites the clause behind every risk it flags. The rule engine produces findings and the LLM sits downstream. 26 document types, 130 backend tests, hybrid retrieval. Python, FastAPI, Celery, Qdrant, Next.js." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/mithunveluru/fluxlimit"><img src="./assets/build-fluxlimit.svg" width="100%" alt="FluxLimit: distributed rate limiting for Java. About 4.9 million checks per second in memory, one atomic Lua script per distributed check, published on Maven Central. Java 21, Redis, Lua, Spring Boot." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/mithunveluru/clearclause"><img src="./assets/build-clearclause.svg" width="100%" alt="ClearClause: finds risky clauses in loan, rental and credit card agreements and traces each finding to its clause. 26 document types, 130 backend tests, hybrid retrieval. Python, FastAPI, Celery, Qdrant, Next.js." /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/mithunveluru/flowsight"><img src="./assets/build-flowsight.svg" width="100%" alt="FlowSight: personal finance analysis that never connects to a bank. Fifteen minute access tokens, rotating refresh tokens, reuse revokes all sessions. Java, Spring Boot, PostgreSQL, Next.js, Tauri." /></a>
+  <a href="https://github.com/mithunveluru/flowsight"><img src="./assets/build-flowsight.svg" width="100%" alt="FlowSight: personal finance analysis from bank exports and receipt photos. A vision LLM extracts receipts with an on-device Tesseract fallback, nothing is saved until you confirm, and no bank account is ever connected. Java, Spring Boot, PostgreSQL, Next.js, Tauri." /></a>
 </p>
 <p align="center">
   <a href="https://github.com/mithunveluru/schedora"><img src="./assets/build-schedora.svg" width="100%" alt="Schedora: natural language scheduling that becomes a conflict-checked event, with Google Calendar sync. 152 engine tests, RFC 5545 recurrence. Next.js, TypeScript, Turborepo, Supabase, Tauri." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/traya"><img src="./assets/build-traya.svg" width="100%" alt="Traya: observability and incident intelligence. Turns OpenTelemetry signals into ranked, evidence-backed root causes. k6 load test: 115,482 requests in 50 seconds, 62,029 shed with 429, 0.00% failures. Java 21, Kafka, ClickHouse, PostgreSQL, Redis." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/mithunveluru/fluxlimit"><img src="./assets/build-fluxlimit.svg" width="100%" alt="FluxLimit: a rate limiting library for Java, published on Maven Central. About 4.9 million checks per second in memory, one atomic Lua script per distributed check. Java 21, Redis, Lua, Spring Boot." /></a>
 </p>
 <p align="center">
   <a href="https://github.com/mithunveluru/FileLens"><img src="./assets/build-filelens.svg" width="100%" alt="FileLens: a desktop file cleaner with three-tier duplicate detection using BLAKE3, previews before every change, and deletes go to the trash. Rust, Tauri 2, React, TypeScript, SQLite." /></a>
@@ -43,7 +43,7 @@ Most of what I build starts from a question like this: what happens when a consu
 </p>
 
 <p align="center">
-  <img src="./assets/stack.svg" width="100%" alt="Tech stack, by layer. Interface: Next.js, React, Tailwind CSS, Tauri. Services: Spring Boot, FastAPI, Celery, REST, WebSockets. Data: Kafka, PostgreSQL, Redis, ClickHouse, Qdrant, SQLite. Intelligence: RAG, Hybrid retrieval, LLM integration, Vision OCR. Platform: Docker, GitHub Actions, AWS, Vercel, Supabase, OpenTelemetry. Languages: Java, Python, TypeScript, Rust, C++, SQL." />
+  <img src="./assets/stack.svg" width="100%" alt="Tech stack, by layer. Intelligence: RAG, Hybrid search, LLM apps, Vision OCR, Agents, MCP. Interface: Next.js, React, Tailwind CSS, Tauri. Services: FastAPI, Spring Boot, Celery, REST, WebSockets. Data: PostgreSQL, Qdrant, Redis, ClickHouse, Kafka, SQLite. Platform: Docker, GitHub Actions, AWS, Vercel, Supabase, OpenTelemetry. Languages: Python, TypeScript, Java, Rust, C++, SQL." />
 </p>
 
 <p align="center">
