@@ -24,10 +24,10 @@ from textpath import text as T, width as TW  # noqa: E402
 LOGIN = "mithunveluru"
 OUT = os.path.join(HERE, "..", "assets", "activity.svg")
 
-BG, HAIR, HAIR2 = "#0c0d10", "#23262e", "#323640"
-TEXT, MUTED, DIM, EMBER = "#ece8e1", "#a8a59f", "#74767d", "#f2a65a"
-LEVELS = ["#171a20", "#4a3320", "#8c5a2b", "#cf8a45", "#f2a65a"]
-MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+PAPER, EDGE = "#fbfaf6", "#e2ded4"
+INK, GRAY, BLUE = "#171717", "#5c5c5c", "#2747c9"
+LEVELS = ["#ebe9e2", "#c9d2f3", "#93a6e9", "#5873d9", "#2747c9"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 QUERY = """
 query($login: String!) {
@@ -82,9 +82,9 @@ def level(count, cuts):
 
 
 def render(calendar=None):
-    """calendar=None renders the labelled placeholder."""
-    W, H = 880, 340
-    cell, gap, x0, y0 = 12, 3, 42, 190
+    """Page 3 of the profile. calendar=None renders the labelled placeholder."""
+    W, L, R = 1200, 120, 1080
+    cell, gap = 14, 4
     cuts = [1, 2, 3]
 
     if calendar is None:
@@ -95,8 +95,9 @@ def render(calendar=None):
         while d <= end:
             weeks.append([(d + timedelta(days=i), 0) for i in range(7)])
             d += timedelta(days=7)
-        stats = [("--", "LAST 12 MONTHS"), ("--", "CURRENT STREAK"), ("--", "LONGEST STREAK"), ("--", "ACTIVE DAYS")]
-        footer = "FIRST SYNC PENDING  /  REFRESHED DAILY FROM THE GITHUB API"
+        stats = [("Contributions, last 12 months", "\u2014"), ("Current streak", "\u2014"),
+                 ("Longest streak", "\u2014"), ("Active days", "\u2014")]
+        note = "Awaiting first sync; refreshed daily from the GitHub API."
     else:
         weeks = [[(date.fromisoformat(d["date"]), d["contributionCount"])
                   for d in w["contributionDays"]] for w in calendar["weeks"]]
@@ -105,49 +106,71 @@ def render(calendar=None):
         if len(nonzero) >= 4:
             cuts = [nonzero[len(nonzero) * q // 4 - 1] for q in (1, 2, 3)]
         cur, lon = streaks(flat)
-        stats = [(f"{calendar['totalContributions']:,}", "LAST 12 MONTHS"), (f"{cur}", "CURRENT STREAK, DAYS"),
-                 (f"{lon}", "LONGEST STREAK, DAYS"), (f"{sum(1 for _, c in flat if c > 0)}", "ACTIVE DAYS")]
-        footer = f"UPDATED {date.today().isoformat()}  /  PUBLIC CONTRIBUTIONS, FROM THE GITHUB API"
+        stats = [("Contributions, last 12 months", f"{calendar['totalContributions']:,}"),
+                 ("Current streak", f"{cur} days"), ("Longest streak", f"{lon} days"),
+                 ("Active days", f"{sum(1 for _, c in flat if c > 0)}")]
+        note = f"Updated {date.today().isoformat()}; refreshed daily from the GitHub API."
 
     weeks = weeks[-53:]
-    body = T("CONTRIBUTION LOG", 44, 52, "mono_m", 12, EMBER, tracking=0.22)
-    body += f'<line x1="44" y1="68" x2="{W-44}" y2="68" stroke="{HAIR}"/>'
-    for i, (val, label) in enumerate(stats):
-        x = 44 + i * 205
-        body += T(val, x - 1, 122, "serif", 52, TEXT, tracking=-0.01)
-        body += T(label, x, 148, "mono", 10, DIM, tracking=0.16)
+    gw = len(weeks) * (cell + gap) - gap
+    x0 = (W - gw) / 2
 
-    # month labels
+    b = T("Profile README", L, 74, "cm_i", 15, GRAY)
+    b += T("github.com/mithunveluru", R, 74, "cm_tt", 15, GRAY, anchor="end")
+    b += f'<line x1="{L}" y1="88" x2="{R}" y2="88" stroke="{INK}" stroke-width="0.8"/>'
+    b += T("4", L, 162, "cm_b", 24, INK) + T("Activity", L + 40, 162, "cm_b", 24, INK)
+
+    # small booktabs table of stats
+    y = 210
+    b += f'<line x1="{L}" y1="{y}" x2="{R}" y2="{y}" stroke="{INK}" stroke-width="1.6"/>'
+    cw = (R - L) / 4
+    for i, (k, v) in enumerate(stats):
+        b += T(k, L + i * cw, y + 28, "cm_i", 15.5, GRAY)
+        b += T(v, L + i * cw, y + 66, "cm", 30, INK)
+    y += 88
+    b += f'<line x1="{L}" y1="{y}" x2="{R}" y2="{y}" stroke="{INK}" stroke-width="1.6"/>'
+
+    y0 = y + 70
     last_month = None
     for wi, w in enumerate(weeks):
         m = w[0][0].month
         if m != last_month and wi < len(weeks) - 2:
-            body += T(MONTHS[m - 1], x0 + wi * (cell + gap), y0 - 10, "mono", 9, DIM, tracking=0.14)
+            b += T(MONTHS[m - 1], x0 + wi * (cell + gap), y0 - 12, "cm", 14, GRAY)
         last_month = m
-
     for wi, w in enumerate(weeks):
         for di, (d, c) in enumerate(w):
             if d > date.today():
                 continue
             lv = level(c, cuts) if calendar is not None else 0
-            body += (f'<rect x="{x0 + wi * (cell + gap)}" y="{y0 + di * (cell + gap)}" width="{cell}" height="{cell}" '
-                     f'rx="3" fill="{LEVELS[lv]}"/>')
-
-    fy = H - 26
-    body += T(footer, 44, fy + 3, "mono", 9, DIM, tracking=0.14)
-    lx = W - 44 - (5 * 15) - 56
-    body += T("LESS", lx, fy + 3, "mono", 9, DIM, tracking=0.14)
+            b += (f'<rect x="{x0 + wi * (cell + gap):.1f}" y="{y0 + di * (cell + gap)}" width="{cell}" height="{cell}" '
+                  f'rx="2" fill="{LEVELS[lv]}"/>')
+    yb = y0 + 7 * (cell + gap) + 18
+    lx = x0 + gw - 5 * 18 - 80
+    b += T("fewer", lx, yb + 12, "cm_i", 14, GRAY)
     for i, c in enumerate(LEVELS):
-        body += f'<rect x="{lx + 38 + i * 15}" y="{fy - 7}" width="12" height="12" rx="3" fill="{c}"/>'
-    body += T("MORE", lx + 38 + 5 * 15 + 4, fy + 3, "mono", 9, DIM, tracking=0.14)
+        b += f'<rect x="{lx + 44 + i * 18}" y="{yb}" width="{cell}" height="{cell}" rx="2" fill="{c}"/>'
+    b += T("more", lx + 44 + 5 * 18 + 4, yb + 12, "cm_i", 14, GRAY)
 
+    cap = "Public contributions over the last 12 months. " + note
+    cy = yb + 64
+    capw = TW("Figure 2: ", "cm_b", 16) + TW(cap, "cm", 16)
+    cx = (W - capw) / 2
+    b += T("Figure 2: ", cx, cy, "cm_b", 16, INK) + T(cap, cx + TW("Figure 2: ", "cm_b", 16), cy, "cm", 16, INK)
+
+    cy += 70
+    b += f'<line x1="{L}" y1="{cy-30}" x2="{L+200}" y2="{cy-30}" stroke="{INK}" stroke-width="0.8"/>'
+    b += T("Correspondence: ", L, cy, "cm_i", 16, INK)
+    b += T("mithunveluru7@gmail.com", L + TW("Correspondence: ", "cm_i", 16), cy, "cm_tt", 16, BLUE)
+    H = int(cy + 96)
+    b += T("3", W / 2, H - 52, "cm", 16, GRAY, anchor="middle")
+
+    alt = "Page 3. Activity. " + " ".join(f"{k}: {v}." for k, v in stats) + " Figure 2: " + cap
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">'
-            f'<title>Contribution log</title>'
-            f'<defs><radialGradient id="warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" '
-            f'gradientTransform="translate({W*0.12} {-H*0.1}) scale({W*0.9} {H*0.9})"><stop offset="0" stop-color="{EMBER}" stop-opacity="0.075"/>'
-            f'<stop offset="1" stop-color="{EMBER}" stop-opacity="0"/></radialGradient></defs>'
-            f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="20" fill="{BG}" stroke="{HAIR}"/>'
-            f'<rect width="{W}" height="{H}" rx="20" fill="url(#warm)"/>{body}</svg>\n')
+            f'<title>Activity</title><desc>{escape(alt)}</desc>'
+            f'<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="110%">'
+            f'<feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000" flood-opacity="0.22"/></filter></defs>'
+            f'<rect x="18" y="12" width="{W-36}" height="{H-36}" rx="3" fill="{PAPER}" stroke="{EDGE}" filter="url(#sh)"/>'
+            f'{b}</svg>\n')
 
 
 def main():
