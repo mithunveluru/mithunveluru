@@ -7,7 +7,8 @@ Usage:
     python3 scripts/update_activity.py --from-json calendar.json    # render a saved response
 
 Only the public contribution calendar is read. Nothing is invented: the
-placeholder is clearly labelled and shows no numbers.
+placeholder is clearly labelled and shows no numbers. Text is drawn from glyph
+outlines (textpath.py), so this runs on a bare GitHub Actions runner.
 """
 import json
 import os
@@ -16,12 +17,17 @@ import urllib.request
 from datetime import date, timedelta
 from html import escape
 
-LOGIN = "mithunveluru"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "activity.svg")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from textpath import text as T, width as TW  # noqa: E402
 
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
-LEVELS = ["#151d28", "#0f4c4a", "#14827a", "#2fbfae", "#5eead4"]
+LOGIN = "mithunveluru"
+OUT = os.path.join(HERE, "..", "assets", "activity.svg")
+
+BG, HAIR, HAIR2 = "#0c0d10", "#23262e", "#323640"
+TEXT, MUTED, DIM, EMBER = "#ece8e1", "#a8a59f", "#74767d", "#f2a65a"
+LEVELS = ["#171a20", "#4a3320", "#8c5a2b", "#cf8a45", "#f2a65a"]
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
 QUERY = """
 query($login: String!) {
@@ -59,9 +65,7 @@ def streaks(days):
         longest = max(longest, run)
     current = 0
     rev = list(reversed(days))
-    i = 0
-    if rev and rev[0][1] == 0:  # today may not have a contribution yet
-        i = 1
+    i = 1 if rev and rev[0][1] == 0 else 0  # today may not have a contribution yet
     while i < len(rev) and rev[i][1] > 0:
         current += 1
         i += 1
@@ -79,8 +83,8 @@ def level(count, cuts):
 
 def render(calendar=None):
     """calendar=None renders the labelled placeholder."""
-    W, H = 880, 330
-    cell, gap, x0, y0 = 12, 3, 42, 172
+    W, H = 880, 340
+    cell, gap, x0, y0 = 12, 3, 42, 190
     cuts = [1, 2, 3]
 
     if calendar is None:
@@ -91,58 +95,59 @@ def render(calendar=None):
         while d <= end:
             weeks.append([(d + timedelta(days=i), 0) for i in range(7)])
             d += timedelta(days=7)
-        stats = [("--", "LAST 12 MONTHS"), ("--", "CURRENT STREAK"),
-                 ("--", "LONGEST STREAK"), ("--", "ACTIVE DAYS")]
-        footer = "FIRST SYNC PENDING  /  UPDATED DAILY FROM THE GITHUB API"
+        stats = [("--", "LAST 12 MONTHS"), ("--", "CURRENT STREAK"), ("--", "LONGEST STREAK"), ("--", "ACTIVE DAYS")]
+        footer = "FIRST SYNC PENDING  /  REFRESHED DAILY FROM THE GITHUB API"
     else:
         weeks = [[(date.fromisoformat(d["date"]), d["contributionCount"])
                   for d in w["contributionDays"]] for w in calendar["weeks"]]
         flat = [x for w in weeks for x in w]
         nonzero = sorted(c for _, c in flat if c > 0)
-        cuts = ([nonzero[len(nonzero) * q // 4 - 1] for q in (1, 2, 3)]
-                if len(nonzero) >= 4 else [1, 2, 3])
+        if len(nonzero) >= 4:
+            cuts = [nonzero[len(nonzero) * q // 4 - 1] for q in (1, 2, 3)]
         cur, lon = streaks(flat)
-        stats = [(f"{calendar['totalContributions']:,}", "LAST 12 MONTHS"),
-                 (f"{cur} d", "CURRENT STREAK"), (f"{lon} d", "LONGEST STREAK"),
-                 (f"{sum(1 for _, c in flat if c > 0)}", "ACTIVE DAYS")]
+        stats = [(f"{calendar['totalContributions']:,}", "LAST 12 MONTHS"), (f"{cur}", "CURRENT STREAK, DAYS"),
+                 (f"{lon}", "LONGEST STREAK, DAYS"), (f"{sum(1 for _, c in flat if c > 0)}", "ACTIVE DAYS")]
         footer = f"UPDATED {date.today().isoformat()}  /  PUBLIC CONTRIBUTIONS, FROM THE GITHUB API"
 
     weeks = weeks[-53:]
+    body = T("CONTRIBUTION LOG", 44, 52, "mono_m", 12, EMBER, tracking=0.22)
+    body += f'<line x1="44" y1="68" x2="{W-44}" y2="68" stroke="{HAIR}"/>'
+    for i, (val, label) in enumerate(stats):
+        x = 44 + i * 205
+        body += T(val, x - 1, 122, "serif", 52, TEXT, tracking=-0.01)
+        body += T(label, x, 148, "mono", 10, DIM, tracking=0.16)
 
-    cells = []
+    # month labels
+    last_month = None
+    for wi, w in enumerate(weeks):
+        m = w[0][0].month
+        if m != last_month and wi < len(weeks) - 2:
+            body += T(MONTHS[m - 1], x0 + wi * (cell + gap), y0 - 10, "mono", 9, DIM, tracking=0.14)
+        last_month = m
+
     for wi, w in enumerate(weeks):
         for di, (d, c) in enumerate(w):
             if d > date.today():
                 continue
             lv = level(c, cuts) if calendar is not None else 0
-            x, y = x0 + wi * (cell + gap), y0 + di * (cell + gap)
-            cells.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{LEVELS[lv]}"/>')
+            body += (f'<rect x="{x0 + wi * (cell + gap)}" y="{y0 + di * (cell + gap)}" width="{cell}" height="{cell}" '
+                     f'rx="3" fill="{LEVELS[lv]}"/>')
 
-    stat_svg = []
-    for i, (val, label) in enumerate(stats):
-        x = 42 + i * 205
-        stat_svg.append(
-            f'<text x="{x}" y="116" font-family="{SANS}" font-size="34" font-weight="700" fill="#e6edf3">{escape(val)}</text>'
-            f'<text x="{x}" y="140" font-family="{MONO}" font-size="12" letter-spacing="1" fill="#748195">{escape(label)}</text>')
+    fy = H - 26
+    body += T(footer, 44, fy + 3, "mono", 9, DIM, tracking=0.14)
+    lx = W - 44 - (5 * 15) - 56
+    body += T("LESS", lx, fy + 3, "mono", 9, DIM, tracking=0.14)
+    for i, c in enumerate(LEVELS):
+        body += f'<rect x="{lx + 38 + i * 15}" y="{fy - 7}" width="12" height="12" rx="3" fill="{c}"/>'
+    body += T("MORE", lx + 38 + 5 * 15 + 4, fy + 3, "mono", 9, DIM, tracking=0.14)
 
-    legend_x = W - 42 - 5 * 15 - 60
-    legend = "".join(f'<rect x="{legend_x + 34 + i * 15}" y="{H - 42}" width="12" height="12" rx="2.5" fill="{c}"/>'
-                     for i, c in enumerate(LEVELS))
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Contribution log">
-  <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1b2430"/></pattern></defs>
-  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="16" fill="#0b0f14" stroke="#1f2937"/>
-  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="16" fill="url(#dots)"/>
-  <rect x="42" y="38" width="10" height="10" fill="#5eead4"/>
-  <text x="66" y="48" font-family="{MONO}" font-size="18" letter-spacing="4" fill="#5eead4">CONTRIBUTION LOG</text>
-  {"".join(stat_svg)}
-  {"".join(cells)}
-  <text x="42" y="{H-31}" font-family="{MONO}" font-size="11" letter-spacing="1" fill="#748195">{escape(footer)}</text>
-  <text x="{legend_x}" y="{H-31}" font-family="{MONO}" font-size="11" fill="#748195">less</text>
-  {legend}
-  <text x="{legend_x + 34 + 5 * 15 + 4}" y="{H-31}" font-family="{MONO}" font-size="11" fill="#748195">more</text>
-</svg>
-'''
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">'
+            f'<title>Contribution log</title>'
+            f'<defs><radialGradient id="warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" '
+            f'gradientTransform="translate({W*0.12} {-H*0.1}) scale({W*0.9} {H*0.9})"><stop offset="0" stop-color="{EMBER}" stop-opacity="0.075"/>'
+            f'<stop offset="1" stop-color="{EMBER}" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="20" fill="{BG}" stroke="{HAIR}"/>'
+            f'<rect width="{W}" height="{H}" rx="20" fill="url(#warm)"/>{body}</svg>\n')
 
 
 def main():
